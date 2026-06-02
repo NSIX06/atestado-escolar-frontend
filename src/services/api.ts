@@ -1,7 +1,7 @@
 import type {
   LoginRequest, LoginResponse,
   Usuario, CreateUsuarioRequest, UpdateUsuarioRequest,
-  Atestado, CreateAtestadoRequest, UpdateStatusRequest,
+  Atestado, CreateAtestadoRequest, UpdateStatusRequest, ListAtestadosParams,
   Turma, CreateTurmaRequest, UpdateTurmaRequest,
   Notificacao,
   Cronograma, CreateCronogramaRequest,
@@ -72,7 +72,7 @@ export const usuarios = {
 // ── Atestados ─────────────────────────────────────────────────────────────────
 
 export const atestados = {
-  list: (params?: { status?: string; usuarioId?: number }) => {
+  list: (params?: ListAtestadosParams) => {
     const qs = new URLSearchParams()
     if (params?.status)    qs.set('status', params.status)
     if (params?.usuarioId) qs.set('usuarioId', String(params.usuarioId))

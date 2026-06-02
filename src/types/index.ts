@@ -69,6 +69,7 @@ export interface Notificacao {
   id: number
   mensagem: string
   dataEnvio: string
+  /** Free-form status string set by the backend (e.g. 'APROVADO', 'RECUSADO') */
   tipoStatus: string
   lida: boolean
   usuarioId: number
@@ -84,7 +85,7 @@ export interface Cronograma {
 
 export interface Relatorio {
   id: number
-  tipoRelatorio: string
+  tipoRelatorio: TipoRelatorio
   dataGeracao: string
   parametrosFiltro?: string
   resultado?: unknown
@@ -135,8 +136,11 @@ export interface CreateTurmaRequest {
   disciplinaId: number
 }
 
+/** Field names are defined by the API contract and must not be renamed */
 export interface UpdateTurmaRequest {
+  /** User IDs to add to the turma */
   conectar?: number[]
+  /** User IDs to remove from the turma */
   desconectar?: number[]
 }
 
@@ -161,4 +165,9 @@ export interface CreateCursoRequest {
 export interface CreateDisciplinaRequest {
   nome: string
   cargaHoraria: number
+}
+
+export interface ListAtestadosParams {
+  status?: StatusAtestado
+  usuarioId?: number
 }
