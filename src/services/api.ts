@@ -13,6 +13,8 @@ import type {
 const BASE_URL = import.meta.env.VITE_API_BASE_URL as string
 const API_KEY  = import.meta.env.VITE_API_KEY as string
 
+if (!BASE_URL) throw new Error('VITE_API_BASE_URL is not set in .env')
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message)
@@ -29,12 +31,17 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   if (token) headers['Authorization'] = `Bearer ${token}`
 
-  const res = await fetch(`${BASE_URL}${path}`, {
-    ...options,
-    headers: { ...headers, ...(options.headers as Record<string, string> ?? {}) },
-  })
+  let res: Response
+  try {
+    res = await fetch(`${BASE_URL}${path}`, {
+      ...options,
+      headers: { ...headers, ...(options.headers as Record<string, string> ?? {}) },
+    })
+  } catch (err) {
+    throw new ApiError(0, err instanceof Error ? err.message : 'Network error')
+  }
 
-  if (res.status === 204) return null as T
+  if (res.status === 204) return undefined as T
 
   const data: unknown = await res.json().catch(() => ({}))
 
